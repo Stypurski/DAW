@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar cama</title>
+    <link rel="stylesheet" href="estilo.css">
+</head>
+  
+<body>
+    <div class="container">
+        <h1>Editar cama</h1>
+        <p class="subtitulo">Atualize os dados da cama</p>
+
+        <form id="editar_cama">
+            <input type="hidden" name="id" id="id">
+
+            <label for="id_quarto">ID do quarto:</label>
+            <input type="number" name="id_quarto" id="id_quarto" required>
+
+            <label for="status">Status cama:</label>
+            <select name="status" id="status" required>
+                <option value="disponivel">disponivel</option>
+                <option value="ocupada">ocupada</option>
+            </select>
+
+            <input type="submit" value="Salvar">
+        </form>
+
+        <p id="mensagem" class="mensagem" style="display: none;"></p>
+
+        <br>
+    </div>
+
+    <script src="editar_cama.js"></script>
+</body>
+</html>
