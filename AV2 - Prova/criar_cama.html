@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Criar cama</title>
+    <link rel="stylesheet" href="estilo.css">
+</head>
+  
+<body>
+    <div class="container">
+        <h1>Cadastro de camas</h1>
+        <p class="subtitulo">Preencha os dados</p>
+
+        <form id="formInserir">
+            <input type="hidden" name="tipo" id="tipo" value="multipla">
+
+            <label for="status"> Status cama:</label>
+            <input type="text" name="status" id="status" required>
+
+            <input type="submit" value="Cadastrar">
+        </form>
+
+        <p id="mensagem" class="mensagem" style="display: none;"></p>
+
+        <br>
+        <div style="text-align: center;">
+            <a href="listar.html" style="color: #c2185b; font-weight: bold;">Ver listagem de perguntas</a> |
+            <a href="camas.html" style="color: #c2185b; font-weight: bold;">Gerenciar camas</a>
+        </div>
+    </div>
+
+    <script src="inserir.js"></script>
+</body>
+</html>
