@@ -1,7 +1,7 @@
 <?php
 
 $host    = "localhost";
-$banco   = "sr_waterfalls";
+$banco   = "sistema";
 $usuario = "root";
 $senha   = "";
 
