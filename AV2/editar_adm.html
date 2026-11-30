@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar administrador</title>
+    <link rel="stylesheet" href="estilo.css">
+</head>
+  
+<body>
+    <div class="container">
+        <h1>Editar administrador</h1>
+        <p class="subtitulo">Atualize os dados do administrador</p>
+
+        <form id="editar_adm">
+            <input type="hidden" name="id" id="id">
+
+            <label for="email">Email :</label>
+            <input type="email" name="email" id="email" required>
+
+          
+            <label for="senha">Senha :</label>
+            <input type="password" name="senha" id="senha">
+
+            <input type="submit" value="Salvar">
+        </form>
+
+        <p id="mensagem" class="mensagem" style="display: none;"></p>
+
+        <br>
+    </div>
+
+    <script src="editar_adm.js"></script>
+</body>
+</html>
