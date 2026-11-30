@@ -7,7 +7,7 @@ if(isset($_GET["excluir"])){
   
     $id = (int)$_GET["excluir"];
 
-    $stmt = $pdo->prepare("DELETE FROM administrador WHERE id = ?");
+    $stmt = $pdo->prepare("DELETE FROM adm WHERE id = ?");
     $stmt->execute([$id]);
 
     echo json_encode(["mensagem" => "Administrador excluido"]);
