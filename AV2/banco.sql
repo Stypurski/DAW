@@ -1,1 +1,30 @@
+CREATE DATABASE IF NOT EXISTS sistema
+DEFAULT CHARACTER SET utf8mb4
+DEFAULT COLLATE utf8mb4_unicode_ci;
 
+USE sistema;
+
+CREATE TABLE IF NOT EXISTS adm(
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    email VARCHAR(150) NOT NULL UNIQUE,
+    senha VARCHAR(255) NOT NULL
+);
+
+
+CREATE TABLE IF NOT EXISTS quarto(
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    numero VARCHAR(20) NOT NULL,
+    capacidade INT NOT NULL DEFAULT 4
+);
+
+
+CREATE TABLE IF NOT EXISTS cama(
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    id_quarto INT NOT NULL,
+    status VARCHAR(20) NOT NULL DEFAULT 'disponivel',
+    FOREIGN KEY (id_quarto) REFERENCES quarto(id) ON DELETE CASCADE
+);
+
+INSERT INTO adm (email, senha) VALUES ('adm123.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi');
+INSERT INTO quarto (numero, capacidade) VALUES ('01', 8), ('02', 12);
+INSERT INTO cama (id_quarto, status) VALUES (1, 'disponivel'), (1, 'ocupada'), (2, 'disponivel');
