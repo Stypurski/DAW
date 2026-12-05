@@ -13,10 +13,25 @@
         <p class="subtitulo">Preencha os dados</p>
 
         <form id="criar_cama">
-            <input type="hidden" name="tipo" id="tipo" value="multipla">
-
-            <label for="id_quarto">ID do quarto:</label>
+            <label for="id_quarto">ID quarto:</label>
             <input type="number" name="id_quarto" id="id_quarto" required>
+
+            <label for="tipo">Tipo de cama:</label>
+            <select name="tipo" id="tipo" required>
+                <option value="beliche">beliche</option>
+                <option value="solteiro">solteiro</option>
+            </select>
+
+            <div id="campo_posicao">
+                <label for="posicao">Posicao na beliche:</label>
+                <select name="posicao" id="posicao">
+                    <option value="baixo">embaixo</option>
+                    <option value="cima">em cima</option>
+                </select>
+            </div>
+
+            <label for="localizacao">Localizacao:</label>
+            <input type="text" name="localizacao" id="localizacao" value="canto quarto" required>
 
             <label for="status"> Status cama:</label>
             <select name="status" id="status" required>
