@@ -11,6 +11,9 @@ function carregarCamas(){
                     <tr>
                         <td>${cama.id}</td>
                         <td>${cama.id_quarto}</td>
+                        <td>${cama.tipo}</td>
+                        <td>${cama.posicao ?? "-"}</td>
+                        <td>${cama.localizacao}</td>
                         <td>${cama.status}</td>
                         <td>
                             <a href="editar_cama.html?id=${cama.id}">Editar</a>
@@ -21,13 +24,15 @@ function carregarCamas(){
             });
           
         })
+      
         .catch(erro =>{
             const msg = document.getElementById("mensagem");
-            msg.textContent = "Erro ao carregar camas.";
+            msg.textContent = "ERRO ao carregar camas";
             msg.style.display = "block";
           
         });
 }
+
 
 function excluirCama(id){
   
@@ -36,6 +41,7 @@ function excluirCama(id){
     const formData = new FormData();
     formData.append("id", id);
 
+  
     fetch("excluir_cama.php", { method: "POST", body: formData })
         .then(response => response.json())
         .then(resposta =>{
@@ -47,7 +53,7 @@ function excluirCama(id){
         })
         .catch(erro =>{
             const msg = document.getElementById("mensagem");
-            msg.textContent = "Erro ao excluir cama.";
+            msg.textContent = "ERRO ao excluir cama.";
             msg.style.display = "block";
           
         });
