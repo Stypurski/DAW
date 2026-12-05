@@ -4,7 +4,7 @@ const idAdm = params.get("id");
 if(idAdm){
     document.getElementById("id").value = idAdm;
 
-    fetch("adm_crud.php?id=" + encodeURIComponent(idAdm))
+    fetch("adm_devolvedor.php?id=" + encodeURIComponent(idAdm))
         .then(response => response.json())
         .then(adm =>{
             if(adm.id){
