@@ -4,7 +4,7 @@ const idCama = params.get("id");
 if(idCama){
     document.getElementById("id").value = idCama;
 
-    fetch("cama_crud.php?id=" + encodeURIComponent(idCama))
+    fetch("cama_devolvedor.php?id=" + encodeURIComponent(idCama))
         .then(response => response.json())
         .then(cama =>{
             if(cama.id){
