@@ -14,13 +14,19 @@ CREATE TABLE IF NOT EXISTS adm(
 CREATE TABLE IF NOT EXISTS quarto(
     id INT AUTO_INCREMENT PRIMARY KEY,
     numero VARCHAR(20) NOT NULL,
-    capacidade INT NOT NULL DEFAULT 4
+    capacidade INT NOT NULL DEFAULT 4,
+    banheiro VARCHAR(10) NOT NULL DEFAULT 'sim',
+    sol VARCHAR(30) NOT NULL DEFAULT 'manha',
+    descricao VARCHAR(255)
 );
 
 
 CREATE TABLE IF NOT EXISTS cama(
     id INT AUTO_INCREMENT PRIMARY KEY,
     id_quarto INT NOT NULL,
+    tipo VARCHAR(30) NOT NULL DEFAULT 'beliche',
+    posicao VARCHAR(20) NULL DEFAULT 'baixo',
+    localizacao VARCHAR(100) NOT NULL DEFAULT 'canto quarto',
     status VARCHAR(20) NOT NULL DEFAULT 'disponivel',
     FOREIGN KEY (id_quarto) REFERENCES quarto(id) ON DELETE CASCADE
 );
