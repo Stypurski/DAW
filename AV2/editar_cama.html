@@ -18,7 +18,24 @@
             <label for="id_quarto">ID do quarto:</label>
             <input type="number" name="id_quarto" id="id_quarto" required>
 
-            <label for="status">Status cama:</label>
+            <label for="tipo">Tipo de cama:</label>
+            <select name="tipo" id="tipo" required>
+                <option value="beliche">beliche</option>
+                <option value="solteiro">solteiro</option>
+            </select>
+
+            <div id="campo_posicao">
+                <label for="posicao">Posicao na beliche:</label>
+                <select name="posicao" id="posicao">
+                    <option value="baixo">embaixo</option>
+                    <option value="cima">em cima</option>
+                </select>
+            </div>
+
+            <label for="localizacao">Localizacao no quarto:</label>
+            <input type="text" name="localizacao" id="localizacao" required>
+
+            <label for="status">Status da cama:</label>
             <select name="status" id="status" required>
                 <option value="disponivel">disponivel</option>
                 <option value="ocupada">ocupada</option>
@@ -33,5 +50,6 @@
     </div>
 
     <script src="editar_cama.js"></script>
+    
 </body>
 </html>
