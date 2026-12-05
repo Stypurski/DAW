@@ -32,5 +32,5 @@ CREATE TABLE IF NOT EXISTS cama(
 );
 
 INSERT INTO adm (email, senha) VALUES ('adm123.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi');
-INSERT INTO quarto (numero, capacidade) VALUES ('01', 8), ('02', 12);
-INSERT INTO cama (id_quarto, status) VALUES (1, 'disponivel'), (1, 'ocupada'), (2, 'disponivel');
+INSERT INTO quarto (numero, capacidade, banheiro) VALUES ('01', 8, 'nao'), ('02', 12, 'sim');
+INSERT INTO cama (id_quarto, tipo, posicao, status) VALUES (1, 'beliche', 'baixo', 'disponivel'), (1, 'beliche', 'cima', 'ocupada'), (2, 'solteiro', NULL, 'disponivel');
