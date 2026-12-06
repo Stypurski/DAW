@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Criar reserva</title>
+    <link rel="stylesheet" href="estilo.css">
+</head>
+  
+<body>
+    <div class="container">
+        <h1>Cadastro de reservas</h1>
+        <p class="subtitulo">Selecione o cliente, cama disponivel e datas</p>
+
+        <form id="criar_reserva">
+          
+            <label for="id_cliente">Cliente:</label>
+            <select name="id_cliente" id="id_cliente" required>
+                <option value="">Carregando clientes</option>
+            </select>
+
+            <label for="id_cama">Cama disponivel:</label>
+            <select name="id_cama" id="id_cama" required>
+                <option value="">Carregando camas</option>
+            </select>
+
+            <label for="data_entrada">Data de entrada:</label>
+            <input type="date" name="data_entrada" id="data_entrada" required>
+
+            <label for="data_saida">Data de saida:</label>
+            <input type="date" name="data_saida" id="data_saida" required>
+
+            <input type="submit" value="Reservar">
+        </form>
+
+        <p id="mensagem" class="mensagem" style="display: none;"></p>
+
+        <br>
+        <div style="text-align: center;">
+            <a href="listar_reservas.html" style="color: #c2185b; font-weight: bold;">Gerenciar reservas</a>
+        </div>
+    </div>
+
+    <script src="criar_reserva.js"></script>
+</body>
+</html>
