@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Criar cliente</title>
+    <link rel="stylesheet" href="estilo.css">
+</head>
+  
+<body>
+    <div class="container">
+        <h1>Cadastro de clientes</h1>
+        <p class="subtitulo">Preencha os dados</p>
+
+      
+        <form id="criar_cliente">
+            <label for="nome">Nome:</label>
+            <input type="text" name="nome" id="nome" required>
+
+            <label for="cpf">Cpf:</label>
+            <input type="text" name="cpf" id="cpf" required>
+
+            <label for="telefone">Telefone:</label>
+            <input type="text" name="telefone" id="telefone" required>
+
+            <label for="email">Email:</label>
+            <input type="email" name="email" id="email">
+
+            <input type="submit" value="Cadastrar">
+        </form>
+
+        <p id="mensagem" class="mensagem" style="display: none;"></p>
+
+        <br>
+        <div style="text-align: center;">
+            <a href="listar_clientes.html" style="color: #c2185b; font-weight: bold;">Gerenciar clientes</a>
+        </div>
+    </div>
+
+    <script src="criar_cliente.js"></script>
+</body>
+</html>
