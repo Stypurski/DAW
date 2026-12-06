@@ -4,14 +4,13 @@ DEFAULT COLLATE utf8mb4_unicode_ci;
 
 USE sistema;
 
-CREATE TABLE IF NOT EXISTS adm(
+CREATE TABLE IF NOT EXISTS adm (
     id INT AUTO_INCREMENT PRIMARY KEY,
     email VARCHAR(150) NOT NULL UNIQUE,
     senha VARCHAR(255) NOT NULL
 );
 
-
-CREATE TABLE IF NOT EXISTS quarto(
+CREATE TABLE IF NOT EXISTS quarto (
     id INT AUTO_INCREMENT PRIMARY KEY,
     numero VARCHAR(20) NOT NULL,
     capacidade INT NOT NULL DEFAULT 4,
@@ -20,7 +19,7 @@ CREATE TABLE IF NOT EXISTS quarto(
     descricao VARCHAR(255)
 );
 
-CREATE TABLE IF NOT EXISTS cama(
+CREATE TABLE IF NOT EXISTS cama (
     id INT AUTO_INCREMENT PRIMARY KEY,
     id_quarto INT NOT NULL,
     tipo VARCHAR(30) NOT NULL DEFAULT 'beliche',
@@ -30,7 +29,7 @@ CREATE TABLE IF NOT EXISTS cama(
     FOREIGN KEY (id_quarto) REFERENCES quarto(id) ON DELETE CASCADE
 );
 
-CREATE TABLE cliente (
+CREATE TABLE IF NOT EXISTS cliente (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nome VARCHAR(100) NOT NULL,
     cpf VARCHAR(14) NOT NULL UNIQUE,
@@ -38,18 +37,31 @@ CREATE TABLE cliente (
     email VARCHAR(100)
 );
 
+DROP TABLE IF EXISTS reserva;
+
 CREATE TABLE reserva (
     id INT AUTO_INCREMENT PRIMARY KEY,
     id_cliente INT NOT NULL,
     id_cama INT NOT NULL,
-    data_entrada DATE NOT NULL,
-    data_saida DATE NOT NULL,
+    data_entrada DATETIME NOT NULL,
+    data_saida DATETIME NOT NULL,
+    dias INT NOT NULL,
+    cartao_titular VARCHAR(100) NOT NULL,
+    cartao_final VARCHAR(4) NOT NULL,
+    pagamento_status VARCHAR(20) NOT NULL DEFAULT 'aprovado',
     status ENUM('ativa', 'finalizada', 'cancelada') DEFAULT 'ativa',
     FOREIGN KEY (id_cliente) REFERENCES cliente(id),
     FOREIGN KEY (id_cama) REFERENCES cama(id)
 );
 
+INSERT INTO adm (email, senha) VALUES ('adm@123.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi');
 
-INSERT INTO adm (email, senha) VALUES ('adm123.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi');
-INSERT INTO quarto (numero, capacidade, banheiro) VALUES ('01', 8, 'nao'), ('02', 12, 'sim');
-INSERT INTO cama (id_quarto, tipo, posicao, status) VALUES (1, 'beliche', 'baixo', 'disponivel'), (1, 'beliche', 'cima', 'ocupada'), (2, 'solteiro', NULL, 'disponivel');
+INSERT INTO quarto (numero, capacidade, banheiro, sol, descricao) VALUES
+('01', 4, 'sim', 'manha', 'com banheiro'),
+('02', 8, 'nao', 'tarde', 'sem banheiro'),
+('03', 12, 'sim', 'nenhum', 'com banheiro');
+
+INSERT INTO cama (id_quarto, tipo, posicao, localizacao, status) VALUES
+(1, 'beliche', 'baixo', 'perto da janela', 'disponivel'),
+(1, 'beliche', 'cima', 'perto da janela', 'disponivel'),
+(2, 'solteiro', 'unico', 'perto da porta', 'disponivel');
