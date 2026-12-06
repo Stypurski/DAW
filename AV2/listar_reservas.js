@@ -16,9 +16,9 @@ function carregarReservas(){
                     <tr>
                         <td>${reserva.id}</td>
                         <td>${reserva.nome_cliente}</td>
-                        <td>Quarto ${reserva.numero_quarto} - ${reserva.tipo_cama} (${reserva.posicao_cama})</td>
+                        <td>Quarto ${reserva.numero_quarto} - Vaga #${reserva.id_cama} (${reserva.tipo_cama}, ${reserva.posicao_cama}) [Cartão ****${reserva.cartao_final}]</td>
                         <td>${reserva.data_entrada}</td>
-                        <td>${reserva.data_saida}</td>
+                        <td>${reserva.data_saida} (${reserva.dias}d)</td>
                         <td>${reserva.status}</td>
                         <td>${acoes}</td>
                     </tr>
@@ -27,12 +27,14 @@ function carregarReservas(){
           
         })
         .catch(erro =>{
+          
             const msg = document.getElementById("mensagem");
-            msg.textContent = "Erro ao carregar reservas.";
+            msg.textContent = "ERRO ao carregar reservas";
             msg.style.display = "block";
           
         });
 }
+
 
 function alterarStatusReserva(id, status){
   
@@ -43,6 +45,7 @@ function alterarStatusReserva(id, status){
     formData.append("id", id);
     formData.append("status", status);
 
+  
     fetch("finalizar_reserva.php", { method: "POST", body: formData })
         .then(response => response.json())
         .then(resposta =>{
@@ -53,8 +56,9 @@ function alterarStatusReserva(id, status){
           
         })
         .catch(erro =>{
+          
             const msg = document.getElementById("mensagem");
-            msg.textContent = "ERRO ao atualizar reserva";
+            msg.textContent = "ERRO ao atualizar reserva.";
             msg.style.display = "block";
           
         });
