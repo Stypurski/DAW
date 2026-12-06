@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Criar quarto</title>
+    <link rel="stylesheet" href="estilo.css">
+</head>
+  
+<body>
+    <div class="container">
+      
+        <h1>Cadastro de quartos</h1>
+        <p class="subtitulo">Preencha os dados</p>
+
+        <form id="criar_quarto">
+            <label for="numero">Numero do quarto:</label>
+            <input type="text" name="numero" id="numero" required>
+
+            <label for="capacidade">Numero de camas:</label>
+            <input type="number" name="capacidade" id="capacidade" value="4" required>
+
+            <label for="banheiro">Possui banheiro:</label>
+            <select name="banheiro" id="banheiro" required>
+                <option value="sim">sim</option>
+                <option value="nao">nao</option>
+            </select>
+
+            <label for="sol">Tipo de incidencia de sol:</label>
+            <select name="sol" id="sol" required>
+                <option value="manha">manha</option>
+                <option value="tarde">tarde</option>
+                <option value="nenhum">nenhum</option>
+            </select>
+
+            <label for="descricao">Descricao:</label>
+            <input type="text" name="descricao" id="descricao">
+
+            <input type="submit" value="Cadastrar">
+        </form>
+
+        <p id="mensagem" class="mensagem" style="display: none;"></p>
+
+        <br>
+        <div style="text-align: center;">
+            <a href="listar_quartos.html" style="color: #c2185b; font-weight: bold;">Gerenciar quartos</a>
+        </div>
+    </div>
+
+    <script src="criar_quarto.js"></script>
+  
+</body>
+</html>
