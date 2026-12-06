@@ -64,4 +64,27 @@ INSERT INTO quarto (numero, capacidade, banheiro, sol, descricao) VALUES
 INSERT INTO cama (id_quarto, tipo, posicao, localizacao, status) VALUES
 (1, 'beliche', 'baixo', 'perto da janela', 'disponivel'),
 (1, 'beliche', 'cima', 'perto da janela', 'disponivel'),
-(2, 'solteiro', 'unico', 'perto da porta', 'disponivel');
+(1, 'beliche', 'baixo', 'perto da porta', 'disponivel'),
+(1, 'beliche', 'cima', 'perto da porta', 'disponivel'),
+
+(2, 'beliche', 'baixo', 'perto da janela', 'disponivel'),
+(2, 'beliche', 'cima', 'perto da janela', 'disponivel'),
+(2, 'beliche', 'baixo', 'perto da porta', 'disponivel'),
+(2, 'beliche', 'cima', 'perto da porta', 'disponivel'),
+(2, 'beliche', 'baixo', 'canto quarto', 'disponivel'),
+(2, 'beliche', 'cima', 'canto quarto', 'disponivel'),
+(2, 'beliche', 'baixo', 'meio do quarto', 'disponivel'),
+(2, 'beliche', 'cima', 'meio do quarto', 'disponivel'),
+
+(3, 'beliche', 'baixo', 'perto da janela', 'disponivel'),
+(3, 'beliche', 'cima', 'perto da janela', 'disponivel'),
+(3, 'beliche', 'baixo', 'perto da porta', 'disponivel'),
+(3, 'beliche', 'cima', 'perto da porta', 'disponivel'),
+(3, 'beliche', 'baixo', 'canto quarto', 'disponivel'),
+(3, 'beliche', 'cima', 'canto quarto', 'disponivel'),
+(3, 'beliche', 'baixo', 'meio do quarto', 'disponivel'),
+(3, 'beliche', 'cima', 'meio do quarto', 'disponivel'),
+(3, 'beliche', 'baixo', 'perto do banheiro', 'disponivel'),
+(3, 'beliche', 'cima', 'perto do banheiro', 'disponivel'),
+(3, 'beliche', 'baixo', 'perto da parede', 'disponivel'),
+(3, 'beliche', 'cima', 'perto da parede', 'disponivel');
