@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Listar reservas</title>
+    <link rel="stylesheet" href="estilo.css">
+</head>
+  
+<body>
+    <div class="container">
+        <h1>Reservas cadastradas</h1>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Cliente</th>
+                    <th>Quarto/ Cama</th>
+                    <th>Data entrada</th>
+                    <th>Data saida</th>
+                    <th>Status</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody id="tabela_reservas"></tbody>
+        </table>
+
+        <p id="mensagem" class="mensagem" style="display: none;"></p>
+
+        <br>
+    </div>
+
+    <script src="listar_reservas.js"></script>
+</body>
+</html>
