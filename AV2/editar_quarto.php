@@ -8,15 +8,33 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
   
     $id = $_POST["id"] ?? "";
     $numero = trim($_POST["numero"] ?? "");
-    $capacidade = $_POST["capacidade"] ?? "";
+    $capacidade = (int)($_POST["capacidade"] ?? 0);
     $banheiro = trim($_POST["banheiro"] ?? "");
     $sol = trim($_POST["sol"] ?? "");
     $descricao = trim($_POST["descricao"] ?? "");
 
-    if($id === "" || $numero === "" || $capacidade === "" || $banheiro === "" || $sol === ""){
+    if($id === "" || $numero === "" || $capacidade === 0 || $banheiro === "" || $sol === ""){
       
         http_response_code(400);
         echo json_encode(["mensagem" => "Preencha os campos obrigatorios"]);
+        exit;
+    }
+
+    if($capacidade !== 4 && $capacidade !== 8 && $capacidade !== 12){
+      
+        http_response_code(400);
+        echo json_encode(["mensagem" => "O quarto deve ter 4, 8 ou 12 camas"]);
+      
+        exit;
+    }
+
+    $banheiroEsperado = $capacidade === 8 ? "nao" : "sim";
+
+    if($banheiro !== $banheiroEsperado){
+      
+        http_response_code(400);
+        echo json_encode(["mensagem" => "Quartos com 4 ou 12 camas tem banheiro e com 8 camas nao tem"]);
+      
         exit;
     }
 
