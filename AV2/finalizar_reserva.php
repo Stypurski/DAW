@@ -23,7 +23,7 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
       
         $pdo->beginTransaction();
 
-        $sqlBusca = "SELECT id_cama FROM reserva WHERE id = ? AND status = 'ativa'";
+        $sqlBusca = "SELECT id_cama, data_entrada FROM reserva WHERE id = ? AND status = 'ativa'";
         $stmtBusca = $pdo->prepare($sqlBusca);
         $stmtBusca->execute([$id]);
         $reserva = $stmtBusca->fetch();
@@ -35,6 +35,20 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
             echo json_encode(["mensagem" => "Reserva nao encontrada ou encerrada"]);
           
             exit;
+        }
+
+        if($status === "cancelada"){
+
+            $limite = strtotime($reserva["data_entrada"] . " -3 days");
+
+            if(time() > $limite){
+              
+                $pdo->rollBack();
+                http_response_code(400);
+                echo json_encode(["mensagem" => "O cancelamento so pode ser feito ate 3 dias antes do inicio do periodo"]);
+              
+                exit;
+            }
         }
 
       
