@@ -7,6 +7,8 @@ $banco = "sistema";
 $usuario = "root";
 $senha= "";
 
+date_default_timezone_set('America/Sao_Paulo');
+
 try{
   
     $pdo = new PDO("mysql:host=$host;dbname=$banco;charset=utf8mb4", $usuario, $senha);
