@@ -10,27 +10,52 @@
 <body>
     <div class="container">
         <h1>Cadastro de reservas</h1>
-        <p class="subtitulo">Selecione o cliente, cama disponivel e datas</p>
+        <p class="subtitulo">As diarias comecam e terminam ao meio-dia</p>
 
         <form id="criar_reserva">
-          
             <label for="id_cliente">Cliente:</label>
             <select name="id_cliente" id="id_cliente" required>
-                <option value="">Carregando clientes</option>
+                <option value="">Selecione um cliente</option>
             </select>
 
-            <label for="id_cama">Cama disponivel:</label>
-            <select name="id_cama" id="id_cama" required>
-                <option value="">Carregando camas</option>
-            </select>
-
-            <label for="data_entrada">Data de entrada:</label>
+            <label for="data_entrada">Data de entrada (Check-in ao meio dia):</label>
             <input type="date" name="data_entrada" id="data_entrada" required>
 
-            <label for="data_saida">Data de saida:</label>
-            <input type="date" name="data_saida" id="data_saida" required>
+            <label for="dias">Quantidade de dias:</label>
+            <input type="number" name="dias" id="dias" min="1" value="1" required>
 
-            <input type="submit" value="Reservar">
+            <label for="filtro_banheiro">Preferencia em relacao a banheiro:</label>
+            <select id="filtro_banheiro">
+                <option value="">Todos os quartos</option>
+                <option value="sim">Com banheiro (quartos com 4 ou 12 camas)</option>
+                <option value="nao">Sem banheiro (quartos com 8 camas)</option>
+            </select>
+
+            <button type="button" id="btn_consultar" style="margin-top: 10px;">Consultar vagas disponiveis</button>
+
+            <p id="periodo_info" style="font-size: 0.9em; color: #555; margin-top: 8px;"></p>
+
+            <label>Selecione uma ou mais das camas disponiveis:</label>
+            <div id="lista_vagas" style="border: 1px solid #ddd; padding: 10px; border-radius: 6px; margin-bottom: 12px; max-height: 260px; overflow-y: auto;">
+                <span style="color: #777; font-size: 0.9em;">Consulte o periodo atual</span>
+            </div>
+
+            <hr style="width: 100%; border: 0; border-top: 1px solid #eee; margin: 15px 0;">
+            <p class="subtitulo">Pagamento apenas por cartao de credito</p>
+
+            <label for="cartao_titular">Nome do cartao:</label>
+            <input type="text" name="cartao_titular" id="cartao_titular" required>
+
+            <label for="cartao_numero">Numero do cartao:</label>
+            <input type="text" name="cartao_numero" id="cartao_numero" maxlength="19" placeholder="0000 0000 0000 0000" required>
+
+            <label for="cartao_validade">Validade do cartao:</label>
+            <input type="text" name="cartao_validade" id="cartao_validade" maxlength="5" placeholder="12/29" required>
+
+            <label for="cartao_cvv">Cvv:</label>
+            <input type="text" name="cartao_cvv" id="cartao_cvv" maxlength="4" placeholder="123" required>
+
+            <input type="submit" value="Confirmar reserva e realizar pagamento">
         </form>
 
         <p id="mensagem" class="mensagem" style="display: none;"></p>
