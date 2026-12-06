@@ -7,9 +7,10 @@ require_once "conexao.php";
 if($_SERVER['REQUEST_METHOD'] === 'GET'){
   
     try{
-        $sql = "SELECT r.id, r.data_entrada, r.data_saida, r.status,
+        $sql = "SELECT r.id, r.data_entrada, r.data_saida, r.dias,
+                       r.cartao_final, r.status,
                        c.nome AS nome_cliente,
-                       cm.tipo AS tipo_cama, cm.posicao AS posicao_cama,
+                       cm.id AS id_cama, cm.tipo AS tipo_cama, cm.posicao AS posicao_cama,
                        q.numero AS numero_quarto
                 FROM reserva r
                 INNER JOIN cliente c ON r.id_cliente = c.id
