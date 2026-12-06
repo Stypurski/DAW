@@ -4,11 +4,11 @@ header('Content-Type: application/json; charset=utf-8');
 require_once "conexao.php";
 
 
-if(\$_SERVER['REQUEST_METHOD'] === 'GET'){
+if($_SERVER['REQUEST_METHOD'] === 'GET'){
   
-    $id =$_GET["id"] ?? "";
+    $id = $_GET["id"] ?? "";
 
-    if(\$id === ""){
+    if($id === ""){
       
         http_response_code(400);
         echo json_encode(["mensagem" => "Informe o id do quarto"]);
@@ -16,23 +16,23 @@ if(\$_SERVER['REQUEST_METHOD'] === 'GET'){
     }
 
     try{
-        \$sql = "SELECT id, numero, capacidade, banheiro, sol, descricao FROM quarto
+        $sql = "SELECT id, numero, capacidade, banheiro, sol, descricao FROM quarto
                 WHERE id = ?";
       
-        \$stmt = $pdo->prepare($sql);
+        $stmt = $pdo->prepare($sql);
         $stmt->execute([$id]);
-        $quarto =$stmt->fetch();
+        $quarto = $stmt->fetch();
 
-        if(\$quarto){
+        if($quarto){
           
-            echo json_encode(\$quarto);
+            echo json_encode($quarto);
         }else{
           
             http_response_code(404);
-            echo json_encode(["mensagem" => "Quarto não encontrado"]);
+            echo json_encode(["mensagem" => "Quarto nao encontrado"]);
         }
       
-    }catch(PDOException \$e){
+    }catch(PDOException $e){
       
         http_response_code(500);
         echo json_encode(["mensagem" => "ERRO ao buscar quarto"]);
