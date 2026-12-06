@@ -20,7 +20,6 @@ CREATE TABLE IF NOT EXISTS quarto(
     descricao VARCHAR(255)
 );
 
-
 CREATE TABLE IF NOT EXISTS cama(
     id INT AUTO_INCREMENT PRIMARY KEY,
     id_quarto INT NOT NULL,
@@ -38,6 +37,18 @@ CREATE TABLE cliente (
     telefone VARCHAR(20) NOT NULL,
     email VARCHAR(100)
 );
+
+CREATE TABLE reserva (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    id_cliente INT NOT NULL,
+    id_cama INT NOT NULL,
+    data_entrada DATE NOT NULL,
+    data_saida DATE NOT NULL,
+    status ENUM('ativa', 'finalizada', 'cancelada') DEFAULT 'ativa',
+    FOREIGN KEY (id_cliente) REFERENCES cliente(id),
+    FOREIGN KEY (id_cama) REFERENCES cama(id)
+);
+
 
 INSERT INTO adm (email, senha) VALUES ('adm123.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi');
 INSERT INTO quarto (numero, capacidade, banheiro) VALUES ('01', 8, 'nao'), ('02', 12, 'sim');
