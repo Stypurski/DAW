@@ -1,5 +1,4 @@
-function carregarDadosReserva(){
-
+function carregarClientes(){
   
     fetch("listar_clientes.php")
         .then(response => response.json())
@@ -14,56 +13,135 @@ function carregarDadosReserva(){
         .catch(erro =>{
             document.getElementById("id_cliente").innerHTML = `<option value="">Erro ao carregar clientes</option>`;
         });
-
-  
-    fetch("listar_camas.php")
-        .then(response => response.json())
-        .then(camas =>{
-            const selectCama = document.getElementById("id_cama");
-            selectCama.innerHTML = `<option value="">Selecione uma cama</option>`;
-
-            const disponiveis = camas.filter(cama => cama.status === "disponivel");
-          
-
-            if(disponiveis.length === 0){
-                selectCama.innerHTML = `<option value="">Nenhuma cama disponivel</option>`;
-                return;
-            }
-
-            disponiveis.forEach(cama =>{
-                selectCama.innerHTML += `<option value="${cama.id}">Quarto ${cama.numero_quarto} - ${cama.tipo} (${cama.posicao}) - ${cama.localizacao}</option>`;
-            });
-        })
-        .catch(erro =>{
-            document.getElementById("id_cama").innerHTML = `<option value="">ERRO ao carregar camas</option>`;
-        });
 }
 
 
-document.getElementById("criar_reserva").addEventListener("submit", function (e){
+function selecionarTodasDoQuarto(numeroQuarto){
   
-    e.preventDefault();
+    const checkboxes = document.querySelectorAll(`input[name="camas[]"][data-quarto="${numeroQuarto}"]`);
+    const todasMarcadas = Array.from(checkboxes).every(cb => cb.checked);
+  
+    checkboxes.forEach(cb => cb.checked = !todasMarcadas);
+}
 
-    const formData = new FormData(this);
 
-    fetch("criar_reserva.php", { method: "POST", body: formData })
+document.getElementById("btn_consultar").addEventListener("click", function (){
+  
+    const dataEntrada = document.getElementById("data_entrada").value;
+    const dias = document.getElementById("dias").value;
+    const banheiro = document.getElementById("filtro_banheiro").value;
+    const msg = document.getElementById("mensagem");
+    const listaVagas = document.getElementById("lista_vagas");
+
+  
+    if(!dataEntrada || dias < 1){
+      
+        msg.textContent = "Informe a data de entrada e a quantidade de dias de estadia";
+        msg.style.display = "block";
+        return;
+    }
+
+    msg.style.display = "none";
+
+    const url = `consultar_disponibilidade.php?data_entrada=${encodeURIComponent(dataEntrada)}&dias=${encodeURIComponent(dias)}&banheiro=${encodeURIComponent(banheiro)}`;
+
+  
+    fetch(url)
         .then(response => response.json())
-        .then(resposta =>{
-            const msg = document.getElementById("mensagem");
-            msg.textContent = resposta.mensagem;
-            msg.style.display = "block";
+        .then(dados =>{
+            document.getElementById("periodo_info").textContent = `Periodo: Entrada ${dados.inicio} saida ${dados.fim}`;
 
-            if(resposta.sucesso){
+          
+            if(dados.vagas.length === 0){
               
-                this.reset();
-                carregarDadosReserva();
+                listaVagas.innerHTML = `<span style="color: #777; font-size: 0.9em;">Nenhuma vaga disponivel no periodo inserido</span>`;
+                return;
             }
+          
+
+            const porQuarto = {};
+            dados.vagas.forEach(v =>{
+              
+                if(!porQuarto[v.numero_quarto]){
+                  
+                    porQuarto[v.numero_quarto] = { info: v, camas: [] };
+                }
+              
+                porQuarto[v.numero_quarto].camas.push(v);
+            });
+
+          
+            listaVagas.innerHTML = "";
+
+            Object.keys(porQuarto).forEach(numQuarto =>{
+                const grupo = porQuarto[numQuarto];
+                const q = grupo.info;
+                const txtBanheiro = q.banheiro === "sim" ? "Com banheiro" : "Sem banheiro";
+                const txtSol = q.sol === "nenhum" ? "Sem sol" : `Sol da ${q.sol}`;
+                const txtDesc = q.descricao ? ` - ${q.descricao}` : "";
+
+                let htmlGrupo = ` <div style="margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid #eee;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                            <strong>Quarto ${numQuarto} (${q.capacidade} vagas, ${txtBanheiro}, ${txtSol}${txtDesc})</strong>
+                            <button type="button" onclick="selecionarTodasDoQuarto('${numQuarto}')" style="width: auto; padding: 4px 8px; font-size: 0.8em;">Marcar/Desmarcar todas</button>
+                        </div>
+                `;
+
+                grupo.camas.forEach(c =>{
+                    htmlGrupo += `
+                        <label style="display: flex; align-items: center; gap: 8px; font-weight: normal; margin: 4px 0; cursor: pointer;">
+                            <input type="checkbox" name="camas[]" value="${c.id}" data-quarto="${numQuarto}" style="width: auto; margin: 0;">
+                            <span>Vaga #${c.id} - ${c.tipo} (${c.posicao}), ${c.localizacao}</span>
+                        </label>
+                    `;
+                });
+
+              
+                htmlGrupo += `</div>`;
+                listaVagas.innerHTML += htmlGrupo;
+            });
         })
         .catch(erro =>{
-            const msg = document.getElementById("mensagem");
-            msg.textContent = "ERRO ao processar a solicitacao";
+          
+            msg.textContent = "ERRO ao consultar disponibilidade";
             msg.style.display = "block";
         });
 });
 
-window.onload = carregarDadosReserva;
+
+
+document.getElementById("criar_reserva").addEventListener("submit", function (e){
+    e.preventDefault();
+
+    const selecionadas = document.querySelectorAll('input[name="camas[]"]:checked');
+    const msg = document.getElementById("mensagem");
+
+    if(selecionadas.length === 0){
+      
+        msg.textContent = "Selecione pelo menos uma cama para realizar a reserva";
+        msg.style.display = "block";
+        return;
+    }
+
+    const formData = new FormData(this);
+
+  
+    fetch("criar_reserva.php", { method: "POST", body: formData })
+        .then(response => response.json())
+        .then(resposta =>{
+            msg.textContent = resposta.mensagem;
+            msg.style.display = "block";
+
+            if(resposta.sucesso){
+                this.reset();
+                document.getElementById("lista_vagas").innerHTML = `<span style="color: #777; font-size: 0.9em;">Consulte o periodo atual </span>`;
+                document.getElementById("periodo_info").textContent = "";
+            }
+        })
+        .catch(erro =>{
+            msg.textContent = "ERRO ao processar a reserva";
+            msg.style.display = "block";
+        });
+});
+
+window.onload = carregarClientes;
