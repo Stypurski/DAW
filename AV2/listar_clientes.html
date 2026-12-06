@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Listar clientes</title>
+    <link rel="stylesheet" href="estilo.css">
+</head>
+  
+<body>
+    <div class="container">
+        <h1>Clientes cadastrados</h1>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nome</th>
+                    <th>Cpf</th>
+                    <th>Telefone</th>
+                    <th>Email</th>
+                </tr>
+            </thead>
+            <tbody id="tabela_clientes"></tbody>
+        </table>
+
+        <p id="mensagem" class="mensagem" style="display: none;"></p>
+
+        <br>
+        <div style="text-align: center;">
+            <a href="criar_cliente.html" style="color: #c2185b; font-weight: bold;">Cadastrar cliente</a>
+        </div>
+    </div>
+
+    <script src="listar_clientes.js"></script>
+</body>
+</html> 
