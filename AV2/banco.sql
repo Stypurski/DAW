@@ -31,6 +31,14 @@ CREATE TABLE IF NOT EXISTS cama(
     FOREIGN KEY (id_quarto) REFERENCES quarto(id) ON DELETE CASCADE
 );
 
+CREATE TABLE cliente (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL,
+    cpf VARCHAR(14) NOT NULL UNIQUE,
+    telefone VARCHAR(20) NOT NULL,
+    email VARCHAR(100)
+);
+
 INSERT INTO adm (email, senha) VALUES ('adm123.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi');
 INSERT INTO quarto (numero, capacidade, banheiro) VALUES ('01', 8, 'nao'), ('02', 12, 'sim');
 INSERT INTO cama (id_quarto, tipo, posicao, status) VALUES (1, 'beliche', 'baixo', 'disponivel'), (1, 'beliche', 'cima', 'ocupada'), (2, 'solteiro', NULL, 'disponivel');
