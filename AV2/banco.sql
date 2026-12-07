@@ -16,6 +16,7 @@ CREATE TABLE IF NOT EXISTS quarto (
     capacidade INT NOT NULL DEFAULT 4,
     banheiro VARCHAR(10) NOT NULL DEFAULT 'sim',
     sol VARCHAR(30) NOT NULL DEFAULT 'manha',
+    valor_diaria DECIMAL(10,2) NOT NULL DEFAULT 50.00,
     descricao VARCHAR(255)
 );
 
@@ -46,6 +47,7 @@ CREATE TABLE reserva (
     data_entrada DATETIME NOT NULL,
     data_saida DATETIME NOT NULL,
     dias INT NOT NULL,
+    valor_total DECIMAL(10,2) NOT NULL DEFAULT 0,
     cartao_titular VARCHAR(100) NOT NULL,
     cartao_final VARCHAR(4) NOT NULL,
     pagamento_status VARCHAR(20) NOT NULL DEFAULT 'aprovado',
@@ -56,10 +58,10 @@ CREATE TABLE reserva (
 
 INSERT INTO adm (email, senha) VALUES ('adm@123.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi');
 
-INSERT INTO quarto (numero, capacidade, banheiro, sol, descricao) VALUES
-('01', 4, 'sim', 'manha', 'com banheiro'),
-('02', 8, 'nao', 'tarde', 'sem banheiro'),
-('03', 12, 'sim', 'nenhum', 'com banheiro');
+INSERT INTO quarto (numero, capacidade, banheiro, sol, valor_diaria, descricao) VALUES
+('01', 4, 'sim', 'manha', 80.00, 'com banheiro'),
+('02', 8, 'nao', 'tarde', 50.00, 'sem banheiro'),
+('03', 12, 'sim', 'nenhum', 70.00, 'com banheiro');
 
 INSERT INTO cama (id_quarto, tipo, posicao, localizacao, status) VALUES
 (1, 'beliche', 'baixo', 'perto da janela', 'disponivel'),
