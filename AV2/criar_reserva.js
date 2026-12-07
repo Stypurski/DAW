@@ -16,13 +16,52 @@ function carregarClientes(){
 }
 
 
+function formatarData(data){
+  
+    const partes = data.split(" ")[0].split("-");
+    return `${partes[2]}/${partes[1]}/${partes[0]}`;
+}
+
+
+function formatarValor(valor){
+  
+    return Number(valor).toFixed(2).replace(".", ",");
+}
+
+
+function atualizarTotal(){
+  
+    const selecionadas = document.querySelectorAll('input[name="camas[]"]:checked');
+    const dias = parseInt(document.getElementById("dias").value) || 0;
+    const totalInfo = document.getElementById("total_info");
+
+    if(selecionadas.length === 0){
+      
+        totalInfo.textContent = "";
+        return;
+    }
+
+    let total = 0;
+
+    selecionadas.forEach(cb =>{
+        total += parseFloat(cb.dataset.valor) * dias;
+    });
+
+    totalInfo.textContent = `Total: R$ ${formatarValor(total)} (${selecionadas.length} vaga(s) x ${dias} dia(s))`;
+}
+
+
 function selecionarTodasDoQuarto(numeroQuarto){
   
     const checkboxes = document.querySelectorAll(`input[name="camas[]"][data-quarto="${numeroQuarto}"]`);
     const todasMarcadas = Array.from(checkboxes).every(cb => cb.checked);
   
     checkboxes.forEach(cb => cb.checked = !todasMarcadas);
+    atualizarTotal();
 }
+
+
+document.getElementById("dias").addEventListener("input", atualizarTotal);
 
 
 document.getElementById("btn_consultar").addEventListener("click", function (){
@@ -42,6 +81,7 @@ document.getElementById("btn_consultar").addEventListener("click", function (){
     }
 
     msg.style.display = "none";
+    document.getElementById("total_info").textContent = "";
 
     const url = `consultar_disponibilidade.php?data_entrada=${encodeURIComponent(dataEntrada)}&dias=${encodeURIComponent(dias)}&banheiro=${encodeURIComponent(banheiro)}`;
 
@@ -49,7 +89,7 @@ document.getElementById("btn_consultar").addEventListener("click", function (){
     fetch(url)
         .then(response => response.json())
         .then(dados =>{
-            document.getElementById("periodo_info").textContent = `Periodo: Entrada ${dados.inicio} saida ${dados.fim}`;
+            document.getElementById("periodo_info").textContent = `Periodo: Entrada ${formatarData(dados.inicio)} (12:00) saida ${formatarData(dados.fim)} (12:00)`;
 
           
             if(dados.vagas.length === 0){
@@ -88,10 +128,12 @@ document.getElementById("btn_consultar").addEventListener("click", function (){
                 `;
 
                 grupo.camas.forEach(c =>{
+                    const txtPosicao = c.posicao ? ` (${c.posicao})` : "";
+
                     htmlGrupo += `
                         <label style="display: flex; align-items: center; gap: 8px; font-weight: normal; margin: 4px 0; cursor: pointer;">
-                            <input type="checkbox" name="camas[]" value="${c.id}" data-quarto="${numQuarto}" style="width: auto; margin: 0;">
-                            <span>Vaga #${c.id} - ${c.tipo} (${c.posicao}), ${c.localizacao}</span>
+                            <input type="checkbox" name="camas[]" value="${c.id}" data-quarto="${numQuarto}" data-valor="${c.valor_diaria}" onchange="atualizarTotal()" style="width: auto; margin: 0;">
+                            <span>Vaga #${c.id} - ${c.tipo}${txtPosicao}, ${c.localizacao} - R$ ${formatarValor(c.valor_diaria)}/dia</span>
                         </label>
                     `;
                 });
@@ -136,6 +178,7 @@ document.getElementById("criar_reserva").addEventListener("submit", function (e)
                 this.reset();
                 document.getElementById("lista_vagas").innerHTML = `<span style="color: #777; font-size: 0.9em;">Consulte o periodo atual </span>`;
                 document.getElementById("periodo_info").textContent = "";
+                document.getElementById("total_info").textContent = "";
             }
         })
         .catch(erro =>{
