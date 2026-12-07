@@ -16,7 +16,7 @@ if($_SERVER['REQUEST_METHOD'] === 'GET'){
     }
 
     try{
-        $sql = "SELECT id, numero, capacidade, banheiro, sol, descricao FROM quarto
+        $sql = "SELECT id, numero, capacidade, banheiro, sol, valor_diaria, descricao FROM quarto
                 WHERE id = ?";
       
         $stmt = $pdo->prepare($sql);
@@ -29,7 +29,7 @@ if($_SERVER['REQUEST_METHOD'] === 'GET'){
         }else{
           
             http_response_code(404);
-            echo json_encode(["mensagem" => "Quarto nao encontrado"]);
+            echo json_encode(["mensagem" => "Quarto não encontrado"]);
         }
       
     }catch(PDOException $e){
