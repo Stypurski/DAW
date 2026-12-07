@@ -10,9 +10,10 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
     $capacidade = (int)($_POST["capacidade"] ?? 0);
     $banheiro = trim($_POST["banheiro"] ?? "sim");
     $sol = trim($_POST["sol"] ?? "manha");
+    $valor_diaria = $_POST["valor_diaria"] ?? "";
     $descricao = trim($_POST["descricao"] ?? "");
 
-    if($numero === "" || $capacidade === 0 || $banheiro === "" || $sol === ""){
+    if($numero === "" || $capacidade === 0 || $banheiro === "" || $sol === "" || $valor_diaria === ""){
       
         http_response_code(400);
         echo json_encode(["mensagem" => "Preencha os campos obrigatorios"]);
@@ -38,13 +39,21 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
         exit;
     }
 
+    if(!is_numeric($valor_diaria) || $valor_diaria < 0){
+      
+        http_response_code(400);
+        echo json_encode(["mensagem" => "Informe um valor de diaria valido"]);
+      
+        exit;
+    }
+
   
     try{
       
-        $sql = "INSERT INTO quarto (numero, capacidade, banheiro, sol, descricao) VALUES (?, ?, ?, ?, ?)";
+        $sql = "INSERT INTO quarto (numero, capacidade, banheiro, sol, valor_diaria, descricao) VALUES (?, ?, ?, ?, ?, ?)";
       
         $stmt = $pdo->prepare($sql);
-        $stmt->execute([$numero, $capacidade, $banheiro, $sol, $descricao]);
+        $stmt->execute([$numero, $capacidade, $banheiro, $sol, $valor_diaria, $descricao]);
 
         echo json_encode(["mensagem" => "Quarto cadastrado"]);
       
