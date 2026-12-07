@@ -51,10 +51,18 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
       
         $stmtCheck = $pdo->prepare($sqlCheck);
 
+        $sqlValor = "SELECT q.valor_diaria FROM cama cm
+                     INNER JOIN quarto q ON cm.id_quarto = q.id
+                     WHERE cm.id = ?";
       
-        $sqlInsert = "INSERT INTO reserva (id_cliente, id_cama, data_entrada, data_saida, dias, cartao_titular, cartao_final, pagamento_status, status)
-                      VALUES (?, ?, ?, ?, ?, ?, ?, 'aprovado', 'ativa')";
+        $stmtValor = $pdo->prepare($sqlValor);
+
+      
+        $sqlInsert = "INSERT INTO reserva (id_cliente, id_cama, data_entrada, data_saida, dias, valor_total, cartao_titular, cartao_final, pagamento_status, status)
+                      VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'aprovado', 'ativa')";
         $stmtInsert = $pdo->prepare($sqlInsert);
+
+        $total_geral = 0;
 
       
         foreach($camas as $id_cama){
@@ -69,13 +77,31 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
                 exit;
             }
 
-            $stmtInsert->execute([$id_cliente, $id_cama, $inicio, $fim, $dias, $cartao_titular, $cartao_final]);
+            $stmtValor->execute([$id_cama]);
+            $cama = $stmtValor->fetch();
+
+            if(!$cama){
+              
+                $pdo->rollBack();
+                http_response_code(400);
+                echo json_encode(["sucesso" => false, "mensagem" => "A vaga #{$id_cama} nao foi encontrada"]);
+              
+                exit;
+            }
+
+            $valor_total = $cama["valor_diaria"] * $dias;
+            $total_geral += $valor_total;
+
+            $stmtInsert->execute([$id_cliente, $id_cama, $inicio, $fim, $dias, $valor_total, $cartao_titular, $cartao_final]);
         }
 
         $pdo->commit();
 
         $qtd = count($camas);
-        echo json_encode(["sucesso" => true, "mensagem" => "{$qtd} vaga reservada com sucesso"]);
+        $texto = $qtd === 1 ? "1 vaga reservada" : "{$qtd} vagas reservadas";
+        $totalFormatado = number_format($total_geral, 2, ",", ".");
+
+        echo json_encode(["sucesso" => true, "mensagem" => "{$texto} com sucesso. Total pago: R$ {$totalFormatado}"]);
     }catch(PDOException $e){
       
         if($pdo->inTransaction()){
