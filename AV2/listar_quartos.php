@@ -8,7 +8,7 @@ if($_SERVER['REQUEST_METHOD'] === 'GET'){
   
     try{
       
-        $sql = "SELECT id, numero, capacidade, banheiro, sol, descricao FROM quarto ORDER BY id ASC";
+        $sql = "SELECT id, numero, capacidade, banheiro, sol, valor_diaria, descricao FROM quarto ORDER BY id ASC";
       
         $stmt = $pdo->query($sql);
         $quartos = $stmt->fetchAll();
@@ -18,7 +18,7 @@ if($_SERVER['REQUEST_METHOD'] === 'GET'){
     }catch(PDOException $e){
       
         http_response_code(500);
-        echo json_encode(["mensagem" => "Erro ao listar quartos"]);
+        echo json_encode(["mensagem" => "ERRO ao listar quartos"]);
     }
 }
 
