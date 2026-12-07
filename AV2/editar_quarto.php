@@ -11,9 +11,10 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
     $capacidade = (int)($_POST["capacidade"] ?? 0);
     $banheiro = trim($_POST["banheiro"] ?? "");
     $sol = trim($_POST["sol"] ?? "");
+    $valor_diaria = $_POST["valor_diaria"] ?? "";
     $descricao = trim($_POST["descricao"] ?? "");
 
-    if($id === "" || $numero === "" || $capacidade === 0 || $banheiro === "" || $sol === ""){
+    if($id === "" || $numero === "" || $capacidade === 0 || $banheiro === "" || $sol === "" || $valor_diaria === ""){
       
         http_response_code(400);
         echo json_encode(["mensagem" => "Preencha os campos obrigatorios"]);
@@ -38,15 +39,23 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
         exit;
     }
 
+    if(!is_numeric($valor_diaria) || $valor_diaria < 0){
+      
+        http_response_code(400);
+        echo json_encode(["mensagem" => "Informe um valor de diaria valido"]);
+      
+        exit;
+    }
+
   
     try{
       
-        $sql = "UPDATE quarto SET numero = ?, capacidade = ?, banheiro = ?, sol = ?, descricao = ? WHERE id = ?";
+        $sql = "UPDATE quarto SET numero = ?, capacidade = ?, banheiro = ?, sol = ?, valor_diaria = ?, descricao = ? WHERE id = ?";
       
         $stmt = $pdo->prepare($sql);
-        $stmt->execute([$numero, $capacidade, $banheiro, $sol, $descricao, $id]);
+        $stmt->execute([$numero, $capacidade, $banheiro, $sol, $valor_diaria, $descricao, $id]);
 
-        echo json_encode(["mensagem" => "Quarto atualizado"]);
+        echo json_encode(["mensagem" => "SUCESSO quarto atualizado"]);
       
     }catch(PDOException $e){
       
