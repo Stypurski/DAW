@@ -1,3 +1,16 @@
+function formatarData(data){
+  
+    const partes = data.split(" ")[0].split("-");
+    return `${partes[2]}/${partes[1]}/${partes[0]}`;
+}
+
+
+function formatarValor(valor){
+  
+    return Number(valor).toFixed(2).replace(".", ",");
+}
+
+
 function carregarReservas(){
   
     fetch("listar_reservas.php")
@@ -12,13 +25,16 @@ function carregarReservas(){
                        <button type="button" onclick="alterarStatusReserva(${reserva.id}, 'cancelada')">Cancelar</button>`
                     : "-";
 
+                const txtPosicao = reserva.posicao_cama ? `, ${reserva.posicao_cama}` : "";
+
                 tbody.innerHTML += `
                     <tr>
                         <td>${reserva.id}</td>
                         <td>${reserva.nome_cliente}</td>
-                        <td>Quarto ${reserva.numero_quarto} - Vaga #${reserva.id_cama} (${reserva.tipo_cama}, ${reserva.posicao_cama}) [Cartão ****${reserva.cartao_final}]</td>
-                        <td>${reserva.data_entrada}</td>
-                        <td>${reserva.data_saida} (${reserva.dias}d)</td>
+                        <td>Quarto ${reserva.numero_quarto} - Vaga #${reserva.id_cama} (${reserva.tipo_cama}${txtPosicao}) [Cartão ****${reserva.cartao_final}]</td>
+                        <td>${formatarData(reserva.data_entrada)}</td>
+                        <td>${formatarData(reserva.data_saida)} (${reserva.dias}d)</td>
+                        <td>R$ ${formatarValor(reserva.valor_total)}</td>
                         <td>${reserva.status}</td>
                         <td>${acoes}</td>
                     </tr>
