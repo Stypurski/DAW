@@ -59,9 +59,9 @@ CREATE TABLE reserva (
 INSERT INTO adm (email, senha) VALUES ('adm@123.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi');
 
 INSERT INTO quarto (numero, capacidade, banheiro, sol, valor_diaria, descricao) VALUES
-('01', 4, 'sim', 'manha', 80.00, 'com banheiro'),
-('02', 8, 'nao', 'tarde', 50.00, 'sem banheiro'),
-('03', 12, 'sim', 'nenhum', 70.00, 'com banheiro');
+('01', 4, 'sim', 'manha', 80.00, NULL),
+('02', 8, 'nao', 'tarde', 50.00, NULL),
+('03', 12, 'sim', 'nenhum', 70.00, NULL);
 
 INSERT INTO cama (id_quarto, tipo, posicao, localizacao, status) VALUES
 (1, 'beliche', 'baixo', 'perto da janela', 'disponivel'),
