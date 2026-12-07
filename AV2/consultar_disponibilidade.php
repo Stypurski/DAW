@@ -26,7 +26,7 @@ if($_SERVER['REQUEST_METHOD'] === 'GET'){
   
     try{
       
-        $sql = "SELECT cm.id, cm.id_quarto, cm.tipo, cm.posicao, cm.localizacao, q.numero AS numero_quarto, q.capacidade, q.banheiro, q.sol, q.descricao FROM cama cm
+        $sql = "SELECT cm.id, cm.id_quarto, cm.tipo, cm.posicao, cm.localizacao, q.numero AS numero_quarto, q.capacidade, q.banheiro, q.sol, q.valor_diaria, q.descricao FROM cama cm
                 INNER JOIN quarto q ON cm.id_quarto = q.id
                 WHERE cm.id NOT IN (
                     SELECT r.id_cama FROM reserva r
