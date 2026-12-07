@@ -16,6 +16,7 @@ if(idQuarto){
                 document.getElementById("capacidade").value = quarto.capacidade;
                 document.getElementById("banheiro").value = quarto.banheiro;
                 document.getElementById("sol").value = quarto.sol;
+                document.getElementById("valor_diaria").value = quarto.valor_diaria;
                 document.getElementById("descricao").value = quarto.descricao ?? "";
             }
         })
