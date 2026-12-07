@@ -16,6 +16,7 @@ function carregarQuartos(){
                         <td>${quarto.capacidade}</td>
                         <td>${quarto.banheiro}</td>
                         <td>${quarto.sol}</td>
+                        <td>R$ ${Number(quarto.valor_diaria).toFixed(2).replace(".", ",")}</td>
                         <td>${quarto.descricao || "-"}</td>
                         <td>
                             <a href="editar_quarto.html?id=${quarto.id}">Editar</a>
