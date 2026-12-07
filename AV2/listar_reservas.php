@@ -7,7 +7,7 @@ require_once "conexao.php";
 if($_SERVER['REQUEST_METHOD'] === 'GET'){
   
     try{
-        $sql = "SELECT r.id, r.data_entrada, r.data_saida, r.dias,
+        $sql = "SELECT r.id, r.data_entrada, r.data_saida, r.dias, r.valor_total,
                        r.cartao_final, r.status,
                        c.nome AS nome_cliente,
                        cm.id AS id_cama, cm.tipo AS tipo_cama, cm.posicao AS posicao_cama,
